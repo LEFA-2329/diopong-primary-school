@@ -1,20 +1,6 @@
 /* Add only school-approved content. Dates use YYYY-MM-DD. */
-const schoolNotices = [{
-  category: "admissions",
-  published: "2026-11-19",
-  title: "2027 learner applications",
-  body: "Late online applications for Grades R and 1 run from 19 to 30 November 2026. School staff can assist Monday to Friday, 07:30-14:00. Grades 2-7 apply using a manual form collected at school.",
-  link: "/parents/#admissions",
-}];
-const schoolEvents = [{
-  date: "2026-11-19",
-  title: "Late online applications open",
-  description: "For 2027 Grade R and Grade 1 learners.",
-}, {
-  date: "2026-11-30",
-  title: "Late online applications close",
-  description: "Closing date for 2027 Grade R and Grade 1 online applications.",
-}];
+const schoolNotices = [];
+const schoolEvents = [];
 (() => {
  const list=document.querySelector('#notice-list'),filter=document.querySelector('#notice-category');
  const text=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n;};
