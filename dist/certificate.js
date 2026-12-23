@@ -1,7 +1,7 @@
 /* Generates a one-page PDF locally. Learner names are never stored or transmitted. */
 (function (root) {
   'use strict';
-  function drawCertificate(canvas, badge, details, signature) {
+  function drawCertificate(canvas, badge, details) {
     canvas.width = 1800; canvas.height = 1273;
     const ctx = canvas.getContext('2d');
     const green = '#174c2e', gold = '#b58a35';
@@ -22,8 +22,8 @@
     }
     const sepedi=details.language==='nso';
     line('DIOPONG PRIMARY SCHOOL', 330, 45, 'Arial');
-    line('CERTIFICATE OF ACHIEVEMENT', 430, 65, 'Georgia', gold);
-    if(sepedi) line('Setifikeiti sa katlego', 478, 30);
+    line('CERTIFICATE OF PRACTICE', 430, 65, 'Georgia', gold);
+    if(sepedi) line('Setifikeiti sa go itlwaetša', 478, 30);
     line(sepedi?'Se se fiwa':'This certificate is presented to', 550, 29, 'Arial');
     line(`${details.name} ${details.surname}`, 650, 68, 'Georgia', green, 1450);
     ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(280,680);ctx.lineTo(1520,680);ctx.stroke();
@@ -32,21 +32,8 @@
     line(`${sepedi?'Mphato wa':'Grade'} ${details.grade}  |  ${subject}`, 810, 38, 'Arial');
     line(`${sepedi?'Dipoelo':'Score'}: ${details.score} / ${details.total} (${Math.round(details.score/details.total*100)}%)`, 880, 37, 'Arial');
     line(`${sepedi?'Letšatšikgwedi':'Date'}: ${details.date}`, 938, 28, 'Arial');
-    if (signature) {
-      const signatureHeight = 64;
-      const signatureWidth = signature.width * signatureHeight / signature.height;
-      ctx.drawImage(signature, 900 - signatureWidth / 2, 951, signatureWidth, signatureHeight);
-      ctx.strokeStyle = gold;
-      ctx.beginPath();
-      ctx.moveTo(735, 1022);
-      ctx.lineTo(1065, 1022);
-      ctx.stroke();
-      line('Mogashoa M.B.', 1054, 29);
-      line(sepedi ? 'Hlogo ya sekolo' : 'Principal', 1085, 23, 'Arial');
-    } else {
-      line('Education - The key to a brighter future', 1042, 29, 'Georgia', gold);
-    }
-    line('Online learning hub recognition - not a formal school assessment or academic qualification.', 1120, 22, 'Arial', '#526052');
+    line('Education - The key to a brighter future', 1042, 29, 'Georgia', gold);
+    line('Learning Hub practice award. Quiz scores are recorded in the browser and are unverified.', 1120, 22, 'Arial', '#526052');
     line('diopong.lefamalatji.co.za', 1160, 22, 'Arial', '#526052');
     return canvas;
   }
@@ -77,7 +64,7 @@
   function addForm(container, details) {
     if(!isEligible(details.grade,details.answered,details.total,details.score))return;
     const sepedi=details.language==='nso',form=document.createElement('form');form.className='certificate-form';
-    const title=document.createElement('h3');title.textContent=sepedi?'Taonelouta setifikeiti sa gago':'Download your achievement certificate';form.append(title);
+    const title=document.createElement('h3');title.textContent=sepedi?'Taonelouta setifikeiti sa gago':'Download your practice certificate';form.append(title);
     const note=document.createElement('p');note.textContent=sepedi?'Leina la gago le dirišwa mo poraosareng fela. Ga le bolokwe goba la romelwa.':'Your name is used only in this browser to generate the PDF. It is not saved or sent anywhere.';form.append(note);
     const fields={};
     for(const [key,labelText] of [['name',sepedi?'Leina':'Name'],['surname',sepedi?'Sefane':'Surname']]) {
@@ -90,15 +77,12 @@
       if(!name||!surname){status.textContent=sepedi?'Tlatša leina le sefane.':'Please enter both name and surname.';return;}
       button.disabled=true;status.textContent=sepedi?'PDF e a dirwa…':'Creating your PDF…';
       try {
-        const [badge, signature] = await Promise.all([
-          loadImage('/school-crest.png'),
-          loadImage('/staff/principal-signature.png'),
-        ]);
+        const badge = await loadImage('/school-crest.png');
         const date=new Intl.DateTimeFormat('en-ZA',{timeZone:'Africa/Johannesburg',day:'numeric',month:'long',year:'numeric'}).format(new Date());
-        const canvas=drawCertificate(document.createElement('canvas'),badge,{...details,name,surname,date},signature);
+        const canvas=drawCertificate(document.createElement('canvas'),badge,{...details,name,surname,date});
         const encoded=canvas.toDataURL('image/jpeg',.95).split(',')[1],binary=atob(encoded),jpeg=Uint8Array.from(binary,c=>c.charCodeAt(0));
         const url=URL.createObjectURL(new Blob([pdfFromJPEG(jpeg,canvas.width,canvas.height)],{type:'application/pdf'}));
-        const link=document.createElement('a');link.href=url;link.download=`Diopong-Grade-${details.grade}-${details.subject}-Achievement.pdf`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+        const link=document.createElement('a');link.href=url;link.download=`Diopong-Grade-${details.grade}-${details.subject}-Practice-Certificate.pdf`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
         status.textContent=sepedi?'PDF e lokile. Lekola ditaonelouto tša gago.':'Your PDF is ready. Check your downloads.';
       }catch(error){status.textContent=sepedi?'PDF ga se ya dirwa. Lekola kgokagano gomme o leke gape.':'The PDF could not be created. Check your connection and try again.';}
       finally{button.disabled=false;}
