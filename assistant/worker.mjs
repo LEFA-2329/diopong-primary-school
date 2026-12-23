@@ -106,7 +106,6 @@ export default {
         instructions,
         store: false,
         max_output_tokens: 800,
-        reasoning: { effort: 'minimal' },
       });
       const answer = (data.output ?? []).filter(item => item.type === 'message')
         .flatMap(item => item.content ?? []).filter(item => item.type === 'output_text')
