@@ -1,1 +1,9 @@
-.ask-launcher{position:fixed;right:1rem;bottom:1rem;z-index:20;display:inline-flex;align-items:center;min-height:48px;padding:.6rem 1.05rem;background:#174c35;color:white;border:2px solid #edc973;border-radius:50px;font:700 1rem/1.3 system-ui,sans-serif;box-shadow:0 6px 22px #153c2b35;text-decoration:none}.ask-launcher:hover,.ask-launcher:focus-visible{background:#0f3625;color:white}.ask-launcher:focus-visible{outline:3px solid #a55c09;outline-offset:3px}
+.ask-launcher{position:fixed;right:1rem;bottom:1rem;z-index:20;display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:.4rem 1rem .4rem .45rem;background:#174c35;color:white;border:2px solid #edc973;border-radius:50px;font:700 1rem/1.3 system-ui,sans-serif;box-shadow:0 6px 22px #153c2b35;text-decoration:none;transition:transform .2s,background .2s;animation:ask-button-in .45s ease-out both}
+.ask-launcher:hover,.ask-launcher:focus-visible{background:#0f3625;color:white;transform:translateY(-3px)}
+.ask-launcher:focus-visible{outline:3px solid #a55c09;outline-offset:3px}
+.ask-launcher-icon{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:#f6d581;color:#174c35}
+.ask-launcher-icon .ask-icon{width:1.2rem;height:1.2rem;fill:currentColor;animation:ask-button-wave .65s .2s ease-out 2}
+.ask-launcher:hover .ask-icon,.ask-launcher:focus-visible .ask-icon{animation:ask-button-wave .55s ease-out}
+@keyframes ask-button-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ask-button-wave{0%,100%{transform:rotate(0)}35%{transform:rotate(-12deg)}70%{transform:rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){.ask-launcher,.ask-launcher-icon .ask-icon,.ask-launcher:hover .ask-icon,.ask-launcher:focus-visible .ask-icon{animation:none;transition:none}.ask-launcher:hover,.ask-launcher:focus-visible{transform:none}}

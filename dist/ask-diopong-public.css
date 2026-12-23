@@ -1,22 +1,40 @@
-:root{color-scheme:light;--ink:#153c2b;--muted:#475e51;--paper:#fffdf7;--line:#d4dfd5;--green:#174c35;--gold:#edc973}
+:root{color-scheme:light;--ink:#123b2b;--muted:#4a6456;--green:#154b36;--gold:#f6d581;--paper:#fffdf7;--line:#d9e4da}
 *{box-sizing:border-box}
-body{margin:0;background:#eff4ee;color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
-a{color:var(--green);text-underline-offset:.2em}
-:focus-visible{outline:3px solid #a55c09;outline-offset:4px}
-.ask-shell{width:min(58rem,calc(100% - 2rem));margin:clamp(1rem,5vw,4rem) auto}
-.ask-back{display:inline-block;padding:.5rem 0;margin-bottom:.6rem;font-weight:650}
-.ask-panel{background:var(--paper);border:1px solid var(--line);border-radius:1.5rem;overflow:hidden;box-shadow:0 14px 55px #153c2b15}
-.ask-header{display:flex;gap:1rem;align-items:center;padding:clamp(1.2rem,4vw,2.7rem);background:var(--green);color:white;border-bottom:4px solid var(--gold)}
-.ask-header img{width:clamp(3rem,9vw,5rem);height:auto}
-.ask-header h1{margin:0;font:700 clamp(2rem,5vw,3.4rem)/1.1 Georgia,serif}
-.ask-header p{margin:.4rem 0 0;color:#f1e5c4}
-.ask-content{padding:clamp(1rem,4vw,2.4rem)}
-.ask-content h2{font:700 clamp(1.45rem,4vw,2rem)/1.25 Georgia,serif;margin:0 0 1rem}
-.ask-list{display:grid;gap:.7rem}
-.ask-list details{border:1px solid var(--line);border-radius:.85rem;background:white}
-.ask-list details[open]{border-color:#769c82;background:#f6faf4}
-.ask-list summary{cursor:pointer;padding:.85rem 1rem;font-weight:700}
-.ask-list details p{margin:0;padding:0 1rem 1rem;color:var(--muted)}
-.ask-links{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.4rem}
-.ask-links a{padding:.65rem .9rem;border-radius:.65rem;border:1px solid #8ba592;font-weight:650}
-.ask-links a:first-child{background:var(--green);color:white;border-color:var(--green)}
+body{margin:0;background:radial-gradient(ellipse at top left,#f8f4e9,#e8f1ea 65%);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+a{color:var(--green);text-underline-offset:.22em}
+:focus-visible{outline:3px solid #9c5707;outline-offset:4px}
+.ask-shell{width:min(75rem,calc(100% - 2rem));margin:clamp(1rem,4vw,3.5rem) auto}
+.ask-icon{display:block;width:1em;height:1em;fill:currentColor;flex:none}
+.ask-back{display:inline-flex;gap:.55rem;align-items:center;min-height:44px;margin-bottom:.55rem;font-weight:675}
+.ask-layout{display:grid;grid-template-columns:minmax(15rem, .85fr) minmax(0,1.65fr);border:1px solid var(--line);border-radius:1.6rem;overflow:hidden;background:var(--paper);box-shadow:0 18px 56px #123b2b19;animation:ask-appear .5s ease-out both}
+.ask-hero{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;padding:clamp(1.3rem,4vw,2.7rem);background:radial-gradient(circle at 95% 10%,#347455,#143e2e 60%);color:#fffdf5;border-right:4px solid var(--gold)}
+.ask-identity{display:flex;align-items:center;gap:.75rem;color:#f7e9c6;font-size:.95rem;font-weight:650}
+.ask-identity img{border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.ask-robot{display:grid;place-items:center;width:3.75rem;height:3.75rem;border-radius:1.1rem;background:var(--gold);color:var(--ink);font-size:1.8rem;animation:ask-robot-in .7s ease-out both}
+.ask-hero h1{font:700 clamp(3rem,7vw,5.5rem)/.92 Georgia,serif;letter-spacing:-.045em;margin:1rem 0}
+.ask-hero p{max-width:21rem;color:#f1e8d3;margin:0}
+.ask-staff{display:flex;align-items:center;justify-content:space-between;gap:.7rem;width:fit-content;min-height:48px;border:1px solid #d9e4d59c;border-radius:.75rem;padding:.55rem .85rem;color:#fffdf5;font-weight:700;text-decoration:none;transition:background .2s}
+.ask-staff:hover{background:#ffffff22}
+.ask-hero :focus-visible{outline-color:var(--gold)}
+.ask-content{padding:clamp(1.15rem,4vw,2.7rem)}
+.ask-content h2{font:700 clamp(1.65rem,4vw,2.55rem)/1.12 Georgia,serif;margin:0 0 1.3rem;letter-spacing:-.02em}
+.ask-list{display:grid;gap:.65rem}
+.ask-list details{border:1px solid var(--line);border-radius:.9rem;background:white;transition:background .2s,border-color .2s,box-shadow .2s}
+.ask-list details:hover,.ask-list details[open]{border-color:#89aa91;background:#f6faf5;box-shadow:0 3px 12px #153c2b0c}
+.ask-list summary{cursor:pointer;padding:.7rem .85rem;min-height:64px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:center;list-style:none;border-radius:.8rem}
+.ask-list summary::-webkit-details-marker{display:none}
+.ask-topic-icon{display:grid;place-items:center;width:2.55rem;height:2.55rem;border-radius:.7rem;background:#e6f0e5;color:var(--green)}
+.ask-list details:nth-child(even) .ask-topic-icon{background:#f8edcc;color:#62440d}
+.ask-topic span{display:block;color:var(--muted);font-size:.78rem;font-weight:650}
+.ask-topic strong{display:block;font-weight:700;line-height:1.3}
+.ask-chevron{font-size:.77rem;transition:transform .2s}
+.ask-list details[open] .ask-chevron{transform:rotate(180deg)}
+.ask-list details p{margin:0;padding:0 .95rem .95rem 4.15rem;color:var(--muted);animation:ask-appear .25s ease-out both}
+.ask-links{display:flex;flex-wrap:wrap;gap:.55rem .9rem;margin-top:1.15rem}
+.ask-links a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-weight:700}
+.ask-links .ask-icon{font-size:.8rem}
+@keyframes ask-appear{from{opacity:0;transform:translateY(.45rem)}to{opacity:1;transform:translateY(0)}}
+@keyframes ask-robot-in{from{opacity:0;transform:translateY(.35rem) rotate(-12deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+@media(max-width:46rem){.ask-layout{grid-template-columns:1fr}.ask-hero{border-right:0;border-bottom:4px solid var(--gold);gap:1rem}.ask-hero h1 br{display:none}.ask-hero h1 br::after{content:" "}.ask-hero h1{margin:.55rem 0}.ask-hero-copy{display:grid;grid-template-columns:auto 1fr;column-gap:.75rem;align-items:center}.ask-hero-copy p{grid-column:1/-1}.ask-robot{width:2.7rem;height:2.7rem;font-size:1.25rem}}
+@media(max-width:23rem){.ask-shell{width:calc(100% - 1rem)}.ask-hero h1{font-size:2.5rem}.ask-list details p{padding-left:.95rem}}
+@media(prefers-reduced-motion:reduce){.ask-layout,.ask-robot,.ask-list details p{animation:none}.ask-chevron,.ask-list details,.ask-staff{transition:none}}
