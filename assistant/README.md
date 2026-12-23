@@ -12,4 +12,4 @@ The frontend lives in `dist`. The Worker calls OpenAI without exposing its API k
 
 ## Private hosted test
 
-Protect the entire Worker URL with Cloudflare Access using a staff-only Allow policy. Keep `CHAT_ENABLED = "false"`. The Worker checks the Cloudflare runtime Access context at `/pilot` and accepts only a fixed sample question from a same-origin form. Deploy the Worker and sign in at `https://ask-diopong.lazylefa.workers.dev/pilot` to run it. Signed-out requests must redirect to sign-in or return 403.
+Protect the entire Worker URL with Cloudflare Access using a staff-only Allow policy. Keep `CHAT_ENABLED = "false"` to keep public chat disabled. Deploy the Worker and sign in at `https://ask-diopong.lazylefa.workers.dev/pilot`. Use fictional examples only. The page and same-origin chat endpoint both require a Cloudflare-authenticated request. Signed-out requests must redirect to sign-in or return 403.
