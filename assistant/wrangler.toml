@@ -6,7 +6,7 @@ preview_urls = false
 
 [vars]
 CHAT_ENABLED = "false"
-OPENAI_MODEL = "gpt-5.4-mini"
+OPENAI_MODEL = "gpt-6.3-astra"
 
 [[ratelimits]]
 name = "CLIENT_LIMIT"
