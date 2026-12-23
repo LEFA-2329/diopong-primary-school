@@ -1,0 +1,70 @@
+.ask-diopong-launcher,
+.ask-diopong button {
+  background: #174c2e;
+  color: white;
+  border: 1px solid transparent;
+  border-radius: .6rem;
+  padding: .65rem .85rem;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+.ask-diopong-launcher {
+  position: fixed;
+  inset: auto 1.25rem 1.25rem auto;
+  z-index: 20;
+  box-shadow: 0 6px 24px #123b2b40;
+}
+.ask-diopong {
+  position: fixed;
+  inset: auto 1.25rem 1.25rem auto;
+  margin: 0;
+  padding: 0;
+  width: min(28rem, calc(100vw - 2.5rem));
+  height: min(43rem, calc(100dvh - 2.5rem));
+  max-height: none;
+  border: 1px solid #cedacf;
+  border-radius: 1rem;
+  background: #fbf8ef;
+  color: #143827;
+  box-shadow: 0 14px 46px #123b2b40;
+}
+.ask-diopong[open] { display: flex; flex-direction: column; }
+.ask-diopong::backdrop { background: #142d2470; }
+.ask-diopong-header {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem;
+  background: #174c2e;
+  color: white;
+  border-bottom: 3px solid #d7af52;
+}
+.ask-diopong-header h2 { color: inherit; font-size: 1.2rem; margin: 0 auto 0 0; }
+.ask-diopong-header button { border-color: #a6baa9; padding-inline: .55rem; }
+.ask-diopong-thread { flex: 1; min-height: 0; overflow: auto; padding: .85rem; }
+.ask-diopong-message {
+  width: fit-content;
+  max-width: 90%;
+  padding: .65rem .8rem;
+  margin: 0 0 .65rem;
+  border-radius: .85rem;
+  background: #e6eee5;
+  color: #143827;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.ask-diopong-message.user { margin-inline-start: auto; background: #174c2e; color: white; }
+.ask-diopong-prompts:not([hidden]) { display: flex; flex-wrap: wrap; gap: .4rem; padding: .5rem .85rem; }
+.ask-diopong-prompts button { background: white; color: #174c2e; border-color: #9eaf9e; }
+.ask-diopong-composer { padding: .75rem; border-top: 1px solid #cedacf; }
+.ask-diopong-composer p { margin: 0 0 .5rem; }
+.ask-diopong-input { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem; }
+.ask-diopong-input label { grid-column: 1 / -1; }
+.ask-diopong-input input { min-width: 0; padding: .5rem; font: inherit; border: 1px solid #677c6b; border-radius: .45rem; }
+.ask-diopong-links { display: flex; flex-wrap: wrap; gap: .75rem; font-size: .875rem; }
+.ask-diopong button:disabled { opacity: .65; cursor: wait; }
+.ask-diopong :focus-visible, .ask-diopong-launcher:focus-visible { outline: 3px solid #ab690c; outline-offset: 2px; }
+@media (max-width: 38rem) {
+  .ask-diopong { inset: 0; width: 100%; max-width: none; height: 100dvh; border-radius: 0; }
+}
