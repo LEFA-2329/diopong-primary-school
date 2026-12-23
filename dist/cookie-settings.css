@@ -44,3 +44,10 @@
 .cookie-map-placeholder { padding: 1rem; border: 1px solid #b6ccbe; border-radius: .8rem; background: #f5f8f2; }
 .cookie-map-placeholder p { margin-top: 0; }
 .cookie-preferences :focus-visible, .cookie-settings-link:focus-visible, .cookie-map-placeholder button:focus-visible { outline: 3px solid #a15a08; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  body:has(.cookie-preferences:not([hidden])) .ask-launcher,
+  body.menu-is-open .ask-launcher,
+  body.menu-is-open .cookie-preferences { visibility: hidden; }
+  .cookie-preferences { inset: auto 1rem max(1rem, env(safe-area-inset-bottom)) 1rem; width: auto; }
+}

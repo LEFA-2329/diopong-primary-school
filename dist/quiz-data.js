@@ -1149,7 +1149,7 @@ const schoolQuizData = {
       ],
       "story": {
         "en": "A class planted beans in two pots. Both pots had the same soil and received the same amount of water. One pot stood near a sunny window; the other stood in a darker corner. Learners measured the plants each week and recorded the results before drawing conclusions.",
-        "nso": "Phapoši e bjetše dinawa ka dipitšeng tše pedi. Dipitša ka bobedi di be di na le mmu wa go swana gomme di hwetša meetse a go lekana. Pitša e tee e be e le kgauswi le lefasetere la go hwetša letšatši; ye nngwe e be e le sekhutlong sa leswiswi. Barutwana ba etše dimela beke le beke gomme ba ngwala dipoelo pele ba dira dithumo."
+        "nso": "Barutwana ba bjetše dinawa ka dipitšeng tše pedi. Dipitša ka bobedi di be di na le mmu wa go swana gomme di hwetša meetse a go lekana. Pitša e tee e be e le kgauswi le lefasetere la go hwetša letšatši; ye nngwe e be e le sekhutlong sa leswiswi. Barutwana ba etše dimela beke le beke gomme ba ngwala dipoelo pele ba dira dithumo."
       },
       "questions": [
         {
@@ -1420,7 +1420,7 @@ const schoolQuizData = {
         {
           "question": {
             "en": "What was proposed, rather than already decided permanently?",
-            "nso": "Ke eng se se šišintšwego, e sego sephetho sa sa ruri?"
+            "nso": "Ke eng se se šišintšwego, e sego sephetho sa go ya go ile?"
           },
           "options": {
             "en": [

@@ -9,7 +9,7 @@ const bilingualActivities = [
     },
     "task": {
       "en": "Draw 5 circles. Count them aloud. Add one more. How many now?",
-      "nso": "Thala didiko tše 5. Di bale ka lentšu la godimo. Oketša se sengwe. Bjale ke tše kae?"
+      "nso": "Thala didiko tše 5. Di bale ka lentšu la godimo. Oketša sediko se sengwe. Bjale didiko ke tše kae?"
     },
     "answer": {
       "en": "6 circles.",

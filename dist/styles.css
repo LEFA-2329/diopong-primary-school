@@ -1507,3 +1507,9 @@ html{scroll-padding-top:130px}
     translate: 0 -0.1875rem;
   }
 }
+
+@media (max-width: 560px) {
+  .download-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .download-actions .button { width: 100%; min-height: 48px; }
+  #download-grade, #download-language, #download-subject, #download-format { min-height: 44px; max-width: 100%; font-size: 1rem; }
+}
