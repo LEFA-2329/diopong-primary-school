@@ -9,3 +9,7 @@ The frontend lives in `dist`. The Worker calls OpenAI without exposing its API k
 - Review age-appropriate safeguards and abuse protections before launch. The Worker rejects common contact formats, moderates input and output, and limits requests per IP and per site at each Cloudflare location. These controls are not an age gate, a comprehensive personal information filter, or a global spending cap. Set a provider-side usage cap where supported.
 - Deploy the Worker from this directory in the Cloudflare account that owns the workers.dev hostname. Set `OPENAI_API_KEY` as a Worker secret. Keep the two rate limit bindings configured in Wrangler. Enable `CHAT_ENABLED` only after these deployment checks are complete.
 - Verify real API replies, school contact links, mobile and keyboard behavior, and error handling before merging the frontend. Conversations stay in page memory in the browser and recent turns are sent to the Worker with each question.
+
+## Private hosted test
+
+Protect the entire Worker URL with Cloudflare Access using a staff-only Allow policy. Keep `CHAT_ENABLED = "false"`. The Worker checks the Cloudflare runtime Access context at `/pilot` and accepts only a fixed sample question from a same-origin form. Deploy the Worker and sign in at `https://ask-diopong.lazylefa.workers.dev/pilot` to run it. Signed-out requests must redirect to sign-in or return 403.

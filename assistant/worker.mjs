@@ -61,8 +61,45 @@ async function readMessages(request) {
   return messages.map(({ role, content }) => ({ role, content: content.trim() }));
 }
 
-export default {
-  async fetch(request, env) {
+const pilotOrigin = 'https://ask-diopong.lazylefa.workers.dev';
+const pilotQuestion = 'Dumelang! Explain one half using pizza.';
+
+async function pilot(request, env, ctx) {
+  if (!ctx?.access) return response(request, {}, 403);
+  if (request.method === 'GET') {
+    return new Response(`<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Ask Diopong staff test</title>
+<h1>Ask Diopong staff test</h1>
+<p>Send a sample question through the hosted Worker to Astra.</p>
+<p>${pilotQuestion}</p>
+<form method="post"><button type="submit">Run sample test</button></form></html>`, {
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Content-Security-Policy': "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        'Cache-Control': 'no-store',
+      },
+    });
+  }
+  if (request.method !== 'POST') return response(request, {}, 405);
+  if (request.headers.get('Origin') !== pilotOrigin) return response(request, {}, 403);
+
+  const sample = new Request(new URL('/chat', pilotOrigin), {
+    method: 'POST',
+    headers: {
+      'Origin': schoolOrigin,
+      'Content-Type': 'application/json',
+      'CF-Connecting-IP': request.headers.get('CF-Connecting-IP') || 'unknown',
+    },
+    body: JSON.stringify({ messages: [{ role: 'user', content: pilotQuestion }] }),
+  });
+  return worker.fetch(sample, { ...env, CHAT_ENABLED: 'true' });
+}
+
+const worker = {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.origin === pilotOrigin && url.pathname === '/pilot') return pilot(request, env, ctx);
     if (new URL(request.url).pathname !== '/chat') return response(request, {}, 404);
     if (request.headers.get('Origin') !== schoolOrigin) return response(request, {}, 403);
     if (request.method === 'OPTIONS') {
@@ -120,3 +157,5 @@ export default {
     }
   },
 };
+
+export default worker;
