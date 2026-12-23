@@ -70,7 +70,7 @@ const pilotAssets = {
   '/pilot/chat.css': ['text/css; charset=utf-8', pilotStyles],
 };
 
-function pilot(request, env, ctx, path) {
+async function pilot(request, env, ctx, path) {
   if (!ctx?.access) return response(request, {}, 403);
   if (path === '/pilot/chat') {
     if (request.headers.get('Origin') !== pilotOrigin) return response(request, {}, 403);
@@ -79,7 +79,22 @@ function pilot(request, env, ctx, path) {
   const asset = Object.hasOwn(pilotAssets, path) ? pilotAssets[path] : undefined;
   if (!asset) return response(request, {}, 404);
   if (request.method !== 'GET') return response(request, {}, 405);
-  return new Response(asset[1], {
+  let body = asset[1];
+  if (path === '/pilot') {
+    let profile = '';
+    try {
+      const identity = await ctx.access.getIdentity();
+      const email = identity?.email?.trim().toLowerCase();
+      if (email) {
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
+        profile = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+      }
+    } catch {
+      // Chat remains available if the identity profile cannot be retrieved.
+    }
+    body = body.replace('name="ask-history-profile" content=""', 'name="ask-history-profile" content="' + profile + '"');
+  }
+  return new Response(body, {
     headers: {
       'Content-Type': asset[0],
       'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src https://diopong.lefamalatji.co.za; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
