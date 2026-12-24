@@ -1,6 +1,6 @@
 import { pilotPage, pilotScript, pilotStyles } from './pilot-ui.mjs';
 
-const schoolOrigin = 'https://diopong.lefamalatji.co.za';
+const schoolOrigin = 'https://diopongprimary.co.za';
 const safetyReply = 'I can help with school questions and learning. If something is making you feel unsafe, please talk to a trusted adult or teacher.';
 const instructions = `You are Ask Diopong, an AI assistant for a South African primary school community.
 Respond naturally to greetings and follow-ups. Reply in English or Sepedi according to the visitor's language. Use short, clear, age-appropriate answers. Use plain text and simple lists so replies display cleanly in chat. For schoolwork, explain concepts with examples and offer hints before answers.
@@ -40,7 +40,7 @@ Educators:
 Administration and support:
 - M. E. Makoale - School administrator
 - M. M. Malatji (School roles: School-based monitor for NSNP)
-Directory sources: https://diopong.lefamalatji.co.za/school/#principal and https://diopong.lefamalatji.co.za/school/#staff.
+Directory sources: https://diopongprimary.co.za/school/#principal and https://diopongprimary.co.za/school/#staff.
 For questions about the principal, staff, or teachers by grade or subject, use the directory above and provide the relevant source URL. Match surnames and initials carefully. If a grade has several educators, list the matching published entries or ask which subject they mean. Do not infer full names, assignments, availability, or private contact details. If a person or assignment is absent, say the published directory does not confirm it and refer the visitor to the school office.
 If the facts do not answer a school question, say so and suggest the relevant school page. You have no web access and cannot confirm current news or dates.`;
 
@@ -133,7 +133,7 @@ async function pilot(request, env, ctx, path) {
   return new Response(body, {
     headers: {
       'Content-Type': asset[0],
-      'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src https://diopong.lefamalatji.co.za; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src https://diopongprimary.co.za; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
     },
