@@ -34,7 +34,7 @@
     line(`${sepedi?'Letšatšikgwedi':'Date'}: ${details.date}`, 938, 28, 'Arial');
     line('Education - The key to a brighter future', 1042, 29, 'Georgia', gold);
     line('Learning Hub practice award. Quiz scores are recorded in the browser and are unverified.', 1120, 22, 'Arial', '#526052');
-    line('diopong.lefamalatji.co.za', 1160, 22, 'Arial', '#526052');
+    line('diopongprimary.co.za', 1160, 22, 'Arial', '#526052');
     return canvas;
   }
   function pdfFromJPEG(jpeg, width, height) {
