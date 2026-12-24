@@ -1,3 +1,4 @@
+import { crestPng } from './pilot-crest.mjs';
 import { pilotPage, pilotScript, pilotStyles } from './pilot-ui.mjs';
 
 const schoolOrigin = 'https://diopongprimary.co.za';
@@ -108,6 +109,12 @@ const pilotAssets = {
 
 async function pilot(request, env, ctx, path) {
   if (!ctx?.access) return response(request, {}, 403);
+  if (path === '/pilot/crest.png') {
+    if (request.method !== 'GET') return response(request, {}, 405);
+    return new Response(Uint8Array.from(atob(crestPng), byte => byte.charCodeAt(0)), {
+      headers: { 'Content-Type': 'image/png', 'Cache-Control': 'private, max-age=3600', 'X-Content-Type-Options': 'nosniff' },
+    });
+  }
   if (path === '/pilot/chat') {
     if (request.headers.get('Origin') !== pilotOrigin) return response(request, {}, 403);
     return chat(request, env, true);
@@ -133,7 +140,7 @@ async function pilot(request, env, ctx, path) {
   return new Response(body, {
     headers: {
       'Content-Type': asset[0],
-      'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src https://diopongprimary.co.za; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
     },
