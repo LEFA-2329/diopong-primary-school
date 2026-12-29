@@ -3,7 +3,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://vacancies-api.diopongprimary.co.za; connect-src https://vacancies-api.diopongprimary.co.za; frame-src 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
 
@@ -29,7 +29,9 @@
     <script defer src="/gallery.js?v=20261120"></script>
       <link rel="stylesheet" href="/cookie-settings.css">
     <script src="/cookie-settings.js" defer></script>
-  </head>
+    <link rel="stylesheet" href="/school-content/content.css">
+  <script type="module" src="/school-content/content.js"></script>
+</head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div class="proposal">
@@ -344,6 +346,7 @@
       </section>
       <section class="wrap section" id="staff" aria-labelledby="staff-heading">
         <h2 id="staff-heading">Meet our staff</h2>
+        <section id="published-staff" aria-labelledby="published-staff-title" hidden><h3 id="published-staff-title">Staff profiles</h3><div class="managed-content-grid"></div></section>
         <p>Here to support every learner.</p>
         <div class="campus-gallery staff-gallery staff-gallery-groups">
           <figure>
@@ -661,6 +664,7 @@
           >View the Department of Basic Education listing</a
         >
       </section>
+      <section class="wrap section" id="published-gallery" aria-labelledby="published-gallery-title" hidden><h2 id="published-gallery-title">School photo gallery</h2><div class="managed-content-grid"></div></section>
       <section class="wrap bottom-cta">
         <h2>Looking for the next step?</h2>
         <a class="button primary" href="/parents/"
