@@ -31,6 +31,7 @@ try {
     append(container, 'p', data.requirements).className = 'copy';
     if (data.advert_url) link(append(container, 'p', ''), 'Download advert', data.advert_url, ['https:']);
     if (data.status === 'closed') append(container, 'p', 'Applications closed.');
+    else if (data.application_mode === 'form') link(append(container, 'p', ''), 'Apply', './apply/?id=' + encodeURIComponent(id), ['https:', 'http:']);
     else if (data.apply_to) link(append(container, 'p', ''), 'Apply', data.apply_to, ['https:', 'mailto:']);
     link(container, 'Back to open vacancies', './', ['https:', 'http:']);
   } else if (!data.length) {

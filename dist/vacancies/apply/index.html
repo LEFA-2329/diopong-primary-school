@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://vacancies-api.diopongprimary.co.za https://challenges.cloudflare.com; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Apply for a vacancy | Diopong Primary School</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/school-crest.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="./apply.css">
+<script type="module" src="./apply.js"></script>
+</head>
+<body>
+<main class="wrap section application-page">
+  <p><a id="back-to-job" href="/vacancies/">Back to vacancies</a></p>
+  <h1>Apply for a vacancy</h1>
+  <h2 id="job-title"></h2>
+  <p id="application-status" role="status" aria-live="polite">Checking whether this vacancy is open…</p>
+  <form id="application-form" hidden>
+    <label>Full name<input type="text" name="name" autocomplete="name" required maxlength="140"></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+    <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+    <label>Message (optional)<textarea name="message" rows="4" maxlength="2000"></textarea></label>
+    <label>CV (PDF, up to 5 MB)<input type="file" name="cv" accept=".pdf,application/pdf" required></label>
+    <label class="acknowledgement"><input type="checkbox" name="acknowledge" required>
+      <span>I understand that authorised school management can access my details and CV to review this application. Please leave out identity numbers or other sensitive information the advert does not require.</span>
+    </label>
+    <p><a href="/privacy/">School privacy information</a></p>
+    <div id="application-check"></div>
+    <button class="button primary" id="submit-application" type="submit" disabled>Submit application</button>
+  </form>
+</main>
+</body>
+</html>
