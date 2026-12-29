@@ -1,0 +1,8 @@
+.school-alerts { border: 1px solid #cbd8cf; border-radius: 1rem; background: #f8fbf6; padding: clamp(1rem, 3vw, 1.75rem); margin-block: 1.25rem; color: #173b2e; overflow-wrap: anywhere; }
+.school-alerts ul { list-style: none; margin: 0; padding: 0; }
+.school-alerts li { border-top: 1px solid #cbd8cf; padding-block: .9rem; }
+.school-alerts li h3, .school-alerts li p { margin: .2rem 0; }
+.school-alerts .alert-body { white-space: pre-wrap; }
+.school-alerts .alert-tag { font-weight: 700; font-size: .875rem; }
+.school-alerts .alert-link { font-weight: 700; text-underline-offset: .2em; }
+.school-alerts .alert-feedback:empty { display: none; }
