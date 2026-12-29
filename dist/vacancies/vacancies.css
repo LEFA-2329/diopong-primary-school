@@ -1,0 +1,5 @@
+.vacancy-panel { margin-block: 1.5rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid #ccd8cf; border-radius: 1rem; background: #fff; overflow-wrap: anywhere; }
+.vacancy-panel .copy { white-space: pre-wrap; }
+.vacancy-panel #feedback:empty { display: none; }
+.vacancy-panel ul { list-style: none; padding: 0; }
+.vacancy-panel li { padding-block: 1rem; border-top: 1px solid #ccd8cf; }
