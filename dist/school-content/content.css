@@ -4,3 +4,6 @@
 .managed-content-card h3 { margin: .55rem 0 .25rem; }
 .managed-content-card p { margin: .25rem 0; }
 .managed-content-details { white-space: pre-wrap; }
+
+[data-managed-slot][hidden] { display: none !important; }
+[data-managed-slot] figcaption p { margin: .25rem 0; }
