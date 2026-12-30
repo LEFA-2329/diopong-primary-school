@@ -8,11 +8,22 @@
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/updates/updates.css">
 <script type="module" src="/updates/updates.js"></script>
 <script type="module" src="/updates/push-opt-in.js"></script>
+<link rel="stylesheet" href="/updates/email/email.css">
+<script type="module" src="/updates/email/prompt.js"></script>
 </head>
 <body>
 <main class="wrap section">
+<section class="email-alert-prompt wrap" data-email-alert-prompt aria-labelledby="email-alert-invite" hidden>
+  <h2 id="email-alert-invite">Would you like school updates by email?</h2>
+  <p>Get new vacancies, notices, meetings and important announcements in your inbox.</p>
+  <div class="email-alert-actions">
+    <a class="button primary" href="/updates/email/">Yes</a>
+    <button class="button outline" type="button">No</button>
+  </div>
+</section>
   <p><a href="/">Diopong Primary School homepage</a></p>
   <h1>School updates</h1>
+  <p><a id="email-alert-settings" href="/updates/email/" hidden>Subscribe to email updates</a></p>
   <p><button type="button" id="school-alert-toggle" class="button primary" hidden>Enable browser alerts</button></p>
   <p id="school-alert-status" role="status"></p>
   <section class="school-alerts" data-school-alerts aria-label="Latest school updates"></section>

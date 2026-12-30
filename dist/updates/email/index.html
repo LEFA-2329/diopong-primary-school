@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://vacancies-api.diopongprimary.co.za https://challenges.cloudflare.com; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Email updates | Diopong Primary School</title>
+<link rel="icon" href="/school-crest.png" type="image/png">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="./email.css">
+<script type="module" src="./signup.js"></script>
+</head>
+<body>
+<main class="email-alert-page">
+  <p><a href="/updates/">Back to School Updates</a></p>
+  <h1 id="email-heading">School email updates</h1>
+  <p id="email-description">Get new vacancies, notices, meetings and important updates by email. You can unsubscribe from any alert.</p>
+  <form id="email-signup" hidden>
+    <label for="visitor-email">Email address</label>
+    <input id="visitor-email" type="email" required maxlength="254" autocomplete="email">
+    <div id="email-challenge"></div>
+    <button type="submit" class="button primary" id="email-submit" disabled>Send confirmation email</button>
+  </form>
+  <button type="button" class="button primary" id="email-action" hidden></button>
+  <p id="email-feedback" role="status" aria-live="polite"></p>
+  <p><a href="/privacy/">School privacy information</a></p>
+</main>
+</body>
+</html>

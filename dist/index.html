@@ -69,7 +69,9 @@
     </script>
       <link rel="stylesheet" href="/updates/updates.css">
     <script type="module" src="/updates/updates.js"></script>
-  </head>
+  <link rel="stylesheet" href="/updates/email/email.css">
+<script type="module" src="/updates/email/prompt.js"></script>
+</head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div class="proposal">
@@ -111,6 +113,14 @@
       </div>
     </header>
     <main id="main">
+<section class="email-alert-prompt wrap" data-email-alert-prompt aria-labelledby="email-alert-invite" hidden>
+  <h2 id="email-alert-invite">Would you like school updates by email?</h2>
+  <p>Get new vacancies, notices, meetings and important announcements in your inbox.</p>
+  <div class="email-alert-actions">
+    <a class="button primary" href="/updates/email/">Yes</a>
+    <button class="button outline" type="button">No</button>
+  </div>
+</section>
       <div class="wrap"><section class="school-alerts" data-school-alerts="summary" aria-labelledby="school-updates-title" hidden><h2 id="school-updates-title">Latest school updates</h2></section></div>
       <section class="wrap home-contact-strip" aria-label="School contact and visiting information">
         <div class="contact-quick-item"><span class="contact-quick-label">Call the school</span><a href="tel:+27150650271">015 065 0271</a></div>

@@ -1,0 +1,9 @@
+.email-alert-prompt { margin: 1.25rem auto; padding: 1rem 1.25rem; background: #f3f8f2; border: 1px solid #cad9cb; border-radius: .7rem; }
+.email-alert-prompt[hidden], .email-alert-page [hidden] { display: none; }
+.email-alert-prompt h2, .email-alert-prompt p { margin: 0 0 .55rem; }
+.email-alert-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.email-alert-actions button { cursor: pointer; }
+.email-alert-page { width: min(100% - 2rem, 680px); margin: 2rem auto; }
+.email-alert-page form { display: grid; gap: .75rem; max-width: 460px; }
+.email-alert-page input { width: 100%; padding: .7rem; border: 1px solid #829489; border-radius: .4rem; font: inherit; }
+.email-alert-page button:disabled { opacity: .6; }
