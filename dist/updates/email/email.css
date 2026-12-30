@@ -7,3 +7,12 @@
 .email-alert-page form { display: grid; gap: .75rem; max-width: 460px; }
 .email-alert-page input { width: 100%; padding: .7rem; border: 1px solid #829489; border-radius: .4rem; font: inherit; }
 .email-alert-page button:disabled { opacity: .6; }
+
+.email-alert-dialog { width: min(34rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem); padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid #cad9cb; border-radius: 1rem; background: #fff; color: #173b2e; overflow: auto; }
+.email-alert-dialog::backdrop { background: rgb(15 39 30 / 55%); }
+.email-alert-dialog h2 { font-size: clamp(1.35rem, 4vw, 1.8rem); margin: 0; }
+.email-alert-dialog [hidden], .email-alert-result[hidden] { display: none; }
+.email-alert-dialog iframe { width: 100%; height: min(21rem, 54dvh); border: 0; display: block; margin: .5rem 0; }
+.email-alert-result { margin-block: .75rem; padding: .65rem 1rem; border-radius: .5rem; background: #edf6ee; color: #173b2e; }
+.email-alert-embedded .email-alert-page { width: 100%; margin: 0; padding: .25rem; }
+.email-alert-embedded .email-alert-page > p:first-child, .email-alert-embedded #email-heading, .email-alert-embedded #email-description { display: none; }

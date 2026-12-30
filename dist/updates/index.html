@@ -2,25 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://vacancies-api.diopongprimary.co.za; worker-src 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://vacancies-api.diopongprimary.co.za; worker-src 'self'; frame-src 'self'">
 <title>School updates | Diopong Primary School</title>
 <link rel="icon" type="image/png" href="/school-crest.png">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/updates/updates.css">
 <script type="module" src="/updates/updates.js"></script>
 <script type="module" src="/updates/push-opt-in.js"></script>
-<link rel="stylesheet" href="/updates/email/email.css">
-<script type="module" src="/updates/email/prompt.js"></script>
+<link rel="stylesheet" href="/updates/email/email.css?v=popup1">
+<script type="module" src="/updates/email/prompt.js?v=popup1"></script>
 </head>
 <body>
 <main class="wrap section">
-<section class="email-alert-prompt wrap" data-email-alert-prompt aria-labelledby="email-alert-invite" hidden>
-  <h2 id="email-alert-invite">Would you like school updates by email?</h2>
-  <p>Get new vacancies, notices, meetings and important announcements in your inbox.</p>
+<dialog class="email-alert-dialog" data-email-alert-prompt aria-labelledby="email-alert-invite" aria-describedby="email-alert-description">
+  <h2 id="email-alert-invite" tabindex="-1">Would you like school updates by email?</h2>
+  <p id="email-alert-description">Get new vacancies, notices, meetings and important announcements in your inbox.</p>
   <div class="email-alert-actions">
-    <a class="button primary" href="/updates/email/">Yes</a>
-    <button class="button outline" type="button">No</button>
+    <button class="button primary" type="button" data-email-yes>Yes</button>
+    <button class="button outline" type="button" data-email-no>No</button>
   </div>
-</section>
+  <div data-email-form hidden>
+    <iframe title="Subscribe to Diopong email updates" referrerpolicy="no-referrer"></iframe>
+    <button type="button" class="button outline" data-email-cancel>Cancel</button>
+  </div>
+</dialog>
+<p class="email-alert-result wrap" role="status" data-email-result hidden></p>
   <p><a href="/">Diopong Primary School homepage</a></p>
   <h1>School updates</h1>
   <p><a id="email-alert-settings" href="/updates/email/" hidden>Subscribe to email updates</a></p>

@@ -1,5 +1,7 @@
 const get = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const embedded = params.has('embed') && window.parent !== window;
+if (embedded) document.body.classList.add('email-alert-embedded');
 const form = get('email-signup');
 const feedback = get('email-feedback');
 const submit = get('email-submit');
@@ -44,6 +46,7 @@ if (action) {
       await api({ action: 'subscribe', email: get('visitor-email').value, proof });
       form.reset();
       form.hidden = true;
+      if (embedded) window.parent.postMessage({ type: 'diopong-email-submitted' }, location.origin);
       feedback.textContent = 'Check your inbox for a confirmation link. If you’re already subscribed, no further action is needed.';
     } catch (error) {
       feedback.textContent = error.message;
