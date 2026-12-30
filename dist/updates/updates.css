@@ -6,3 +6,6 @@
 .school-alerts .alert-tag { font-weight: 700; font-size: .875rem; }
 .school-alerts .alert-link { font-weight: 700; text-underline-offset: .2em; }
 .school-alerts .alert-feedback:empty { display: none; }
+
+#school-alert-toggle[hidden] { display: none; }
+#school-alert-status:empty { display: none; }
